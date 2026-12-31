@@ -26,11 +26,11 @@ jobs:
           python-version: "3.11"
       - run: pip install -r tools/openrocket/requirements.txt
       - run: python -m orlab fetch 24.12
-      - run: python tools/make_config.py
+      - run: python tools/website/make_config.py
       - run: python tools/openrocket/or_ci.py history --config aero_modeling/sim_config.json --cache .or_ci_cache --results results --narrate-backlog 0 --site site --repo-url "${{ github.server_url }}/${{ github.repository }}" --quiet
       - run: python tools/openrocket/vehicles/build_vehicles.py --config aero_modeling/sim_config.json --out site/vehicles --commit "${{ github.sha }}"
-      - run: python tools/ras_history.py
-      - run: python tools/customize_site.py
+      - run: python tools/website/ras_history.py
+      - run: python tools/website/customize_site.py
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
