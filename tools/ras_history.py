@@ -1,3 +1,5 @@
+import os
+from urllib.parse import quote
 import html, subprocess
 import xml.etree.ElementTree as ET
 
@@ -20,7 +22,11 @@ for block in log.split(chr(1))[1:]:
         for s in root.iter("Simulation"):
             cells = [date, sha, path.removeprefix("aero_modeling/"), s.findtext("SustainerEngine", "")]
             cells += [s.findtext(k, "") for k in ("MaxAltitude", "MaxVelocity", "TimetoApogee")]
-            rows.append("<tr>" + "".join("<td>" + html.escape(c) for c in cells))
+            tds = [html.escape(c) for c in cells]
+            url = "/".join([os.environ.get("GITHUB_SERVER_URL", "https://github.com"),
+                            os.environ.get("GITHUB_REPOSITORY", ""), "blob", sha, quote(path)])
+            tds[1] = '<a href="' + url + '">' + sha + '</a>'
+            rows.append("<tr>" + "".join("<td>" + t for t in tds))
 
 head = "".join("<th>" + h for h in ["Date", "Commit", "File", "Motor", "Apogee (ft)", "Max speed (ft/s)", "Time to apogee (s)"])
 with open("site/rasaero.html", "w", encoding="utf-8") as f:
