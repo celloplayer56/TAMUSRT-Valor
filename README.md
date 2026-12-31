@@ -1,4 +1,4 @@
-# Valor rocket competition
+# Repository that allows TAMU SRT Valor teams to track changes across their rocket simulations
 
 Design files for teams Valor 1–9, with a website that tracks how each rocket changes over time. This repository is an adapted copy of the general team repository, [tamusrt/dynamics](https://github.com/tamusrt/dynamics), set up for the Valor competition. It is maintained separately, so changes in either repository do not carry over to the other.
 
