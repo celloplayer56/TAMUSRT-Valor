@@ -1,4 +1,4 @@
-# Valor rocket competition
+# Repo that allows TAMU SRT Valor teams to track changes to their rockets
 
 Design files for teams Valor 1–9, with a website that tracks how each rocket changes over time. The OpenRocket tools are adapted from [tamusrt/dynamics](https://github.com/tamusrt/dynamics).
 
